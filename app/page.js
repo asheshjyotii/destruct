@@ -1,4 +1,4 @@
-import { SignedIn, SignedOut } from "@clerk/nextjs";
+import { Show } from "@clerk/nextjs";
 import Link from "next/link";
 import ChatInputBox from "./_components/ChatInputBox";
 import { searchEnabled } from "@/lib/config";
@@ -14,8 +14,8 @@ export default function Home() {
           <p>Search the web, read an answer, and keep digging in the same thread.</p>
           {ready ? (
             <>
-              <SignedIn><ChatInputBox /></SignedIn>
-              <SignedOut><Link className="hero-action" href="/sign-in">Sign in to search</Link></SignedOut>
+              <Show when="signed-in"><ChatInputBox /></Show>
+              <Show when="signed-out"><Link className="hero-action" href="/sign-in">Sign in to search</Link></Show>
             </>
           ) : (
             <>

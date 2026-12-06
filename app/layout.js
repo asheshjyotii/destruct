@@ -1,7 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
-import { ClerkProvider, SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
-import { shadcn } from "@clerk/themes";
+import { ClerkProvider, Show, UserButton } from "@clerk/nextjs";
+import { shadcn } from "@clerk/ui/themes";
 import { authEnabled } from "@/lib/config";
 
 const title = "Destruct — AI Search";
@@ -30,14 +30,14 @@ export default function RootLayout({ children }) {
           {hasAuth && (
             <div className="nav-links">
               <Link href="/discover">Discover</Link>
-              <SignedIn>
+              <Show when="signed-in">
                 <Link href="/library">Library</Link>
                 <UserButton />
-              </SignedIn>
-              <SignedOut>
+              </Show>
+              <Show when="signed-out">
                 <Link href="/sign-in">Sign in</Link>
                 <Link href="/sign-up">Sign up</Link>
-              </SignedOut>
+              </Show>
             </div>
           )}
         </nav>
