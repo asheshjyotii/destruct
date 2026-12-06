@@ -9,16 +9,23 @@ export default function Home() {
   return (
     <section className="search-hero">
       <div className="wrap search-hero-inner" data-enter>
-        <h1>Follow the question.</h1>
-        <p>Search the web, read an answer with sources, and keep digging in the same thread.</p>
-        {ready ? (
-          <>
-            <SignedIn><ChatInputBox /></SignedIn>
-            <SignedOut><Link className="hero-action" href="/sign-in">Sign in to search</Link></SignedOut>
-          </>
-        ) : (
-          <p className="search-status" role="status">Live search is awaiting service setup.</p>
-        )}
+        <div className="hero-text">
+          <h1>AI search with sources.</h1>
+          <p>Search the web, read an answer, and keep digging in the same thread.</p>
+          {ready ? (
+            <>
+              <SignedIn><ChatInputBox /></SignedIn>
+              <SignedOut><Link className="hero-action" href="/sign-in">Sign in to search</Link></SignedOut>
+            </>
+          ) : (
+            <>
+              <p className="search-status" role="status">Live search is awaiting service setup.</p>
+              <div>
+                <a className="hero-action" href="https://github.com/asheshjyotii/destruct#deploy-on-vercel">View setup guide</a>
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </section>
   );
