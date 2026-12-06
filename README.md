@@ -4,6 +4,16 @@ Destruct combines Tavily web search with Gemini answers and source links. Signed
 
 Based on [Hrishubh Bhandari’s upstream project](https://github.com/Hrishubh/perplexity-ai-clone/tree/ca0dad53a6d495e811c4a5569640c9b26c97bb18). The upstream README declares an MIT license.
 
+## Screenshots
+
+### Home
+
+![Destruct home screen with the signed-in search form](public/screenshots/home.png)
+
+### Discover
+
+![Destruct Discover page showing topic filters and current news](public/screenshots/discover.png)
+
 ## Deploy on Vercel
 
 1. Use the connected GitHub repository, the repository root, and the `main` production branch. The repository specifies the Next.js preset. If an output directory override exists from the previous static site, disable it. The public homepage can deploy before the integrations are configured.
