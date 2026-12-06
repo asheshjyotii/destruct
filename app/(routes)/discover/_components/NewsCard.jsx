@@ -1,5 +1,5 @@
 export default function NewsCard({ news, variant = "full" }) {
-  const thumbnail = news.thumbnail?.original;
+  const thumbnail = news.thumbnail;
   return (
     <a href={news.url} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg border hover:shadow-sm">
       {thumbnail?.startsWith("https://") && (

@@ -41,7 +41,7 @@ function Discover() {
 
 	useEffect(() => {
 		const controller = new AbortController();
-		request("/api/brave-search-api", { searchInput: selectedOption + " latest news" }, controller.signal)
+		request("/api/discover", { searchInput: selectedOption + " latest news" }, controller.signal)
 			.then(({ web }) => setLatestNews(web.results))
 			.catch((error) => { if (!controller.signal.aborted) setError(error.message); });
 		return () => controller.abort();

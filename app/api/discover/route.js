@@ -8,7 +8,7 @@ export async function POST(request) {
   if (!input || input.length > 1000) return Response.json({ error: "Enter a valid query." }, { status: 400 });
 
   try {
-    return Response.json({ web: { results: await searchWeb(input, 12) } });
+    return Response.json({ web: { results: await searchWeb(input, { count: 12, topic: "news" }) } });
   } catch {
     return Response.json({ error: "Discovery is currently unavailable." }, { status: 502 });
   }

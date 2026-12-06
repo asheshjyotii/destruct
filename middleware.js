@@ -2,7 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { authEnabled } from "@/lib/config";
 
-const isPublicRoute = createRouteMatcher(["/", "/sign-in(.*)", "/sign-up(.*)", "/api/inngest"]);
+const isPublicRoute = createRouteMatcher(["/", "/sign-in(.*)", "/sign-up(.*)"]);
 const protect = clerkMiddleware(async (auth, request) => {
   if (!isPublicRoute(request) && !request.nextUrl.pathname.startsWith("/api/")) {
     await auth.protect();
@@ -12,7 +12,7 @@ const protect = clerkMiddleware(async (auth, request) => {
 export default function middleware(request, event) {
   if (authEnabled()) return protect(request, event);
   const path = request.nextUrl.pathname;
-  if (path === "/" || path === "/api/inngest") return NextResponse.next();
+  if (path === "/") return NextResponse.next();
   if (path.startsWith("/api/")) {
     return NextResponse.json({ error: "Service setup is pending." }, { status: 503 });
   }
