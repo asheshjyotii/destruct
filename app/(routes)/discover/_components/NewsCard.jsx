@@ -1,40 +1,14 @@
-import React from "react";
-import ReactMarkdown from "react-markdown";
-import rehypeRaw from "rehype-raw";
-
-function NewsCard({ news, variant = "full" }) {
-	const isCompact = variant === "compact";
-
-	return (
-		<div
-			className="border rounded-2xl mt-6 cursor-pointer"
-			onClick={() => window.open(news?.url, "_blank")}
-		>
-			<img
-				src={news?.thumbnail?.original}
-				alt={news.title}
-				height={isCompact ? 200 : 400}
-				className={`${
-					isCompact ? "h-[200px]" : "h-[400px]"
-				} w-[100%] object-cover rounded-t-2xl`}
-			/>
-			<div className="p-4">
-				<h2
-					className={`font-bold ${
-						isCompact ? "text-base" : "text-lg"
-					} text-gray-600 line-clamp-2`}
-				>
-					{news?.title}
-				</h2>
-				<ReactMarkdown
-					rehypePlugins={[rehypeRaw]}
-					className="text-md line-clamp-2 text-gray-500"
-				>
-					{news?.description}
-				</ReactMarkdown>
-			</div>
-		</div>
-	);
+export default function NewsCard({ news, variant = "full" }) {
+  const thumbnail = news.thumbnail?.original;
+  return (
+    <a href={news.url} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg border hover:shadow-sm">
+      {thumbnail?.startsWith("https://") && (
+        <img src={thumbnail} alt="" loading="lazy" className={`w-full object-cover ${variant === "compact" ? "h-44" : "h-64"}`} />
+      )}
+      <div className="p-4">
+        <h2 className="font-bold">{news.title}</h2>
+        <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{news.description}</p>
+      </div>
+    </a>
+  );
 }
-
-export default NewsCard;

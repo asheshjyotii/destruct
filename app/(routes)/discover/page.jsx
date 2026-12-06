@@ -1,6 +1,5 @@
 "use client";
-import { SEARCH_RESULT } from "@/services/Shared";
-import axios from "axios";
+import { request } from "@/lib/request";
 import {
 	Cpu,
 	DollarSign,
@@ -38,45 +37,47 @@ const options = [
 function Discover() {
 	const [selectedOption, setSelectedOption] = useState("Top");
 	const [latestNews, setLatestNews] = useState();
+	const [error, setError] = useState("");
 
 	useEffect(() => {
-		selectedOption && GetSearchResult();
+		const controller = new AbortController();
+		request("/api/brave-search-api", { searchInput: selectedOption + " latest news" }, controller.signal)
+			.then(({ web }) => setLatestNews(web.results))
+			.catch((error) => { if (!controller.signal.aborted) setError(error.message); });
+		return () => controller.abort();
 	}, [selectedOption]);
 
-	const GetSearchResult = async () => {
-		const result = await axios.post("/api/brave-search-api", {
-			searchInput: selectedOption + " Latest Updates and News",
-			searchType: "search",
-		});
-
-		console.log("Discover Search Results");
-		console.log(result.data.web.results);
-		const webSearchResults = result?.data?.web?.results;
-		setLatestNews(webSearchResults);
-	};
-
 	return (
-		<div className="mt-20 px-10 md:px-20 lg:px-36 xl:px-56">
-			<h2 className="font-bold text-3xl flex gap-2 items-center">
+		<div className="wrap py-10">
+			<h1 className="font-bold text-3xl flex gap-2 items-center">
 				<Globe />
 				<span>Discover</span>
-			</h2>
+			</h1>
 
-			<div className="flex mt-5">
+			<div className="flex flex-wrap gap-2 my-5">
 				{options.map((option, index) => (
-					<div
+					<button
 						key={index}
-						onClick={() => setSelectedOption(option.title)}
-						className={`flex gap-1 p-1 px-3 hover:text-primary items-center rounded-full
+						aria-pressed={selectedOption === option.title}
+						onClick={() => {
+							if (selectedOption === option.title) return;
+							setError("");
+							setLatestNews(undefined);
+							setSelectedOption(option.title);
+						}}
+						className={`flex min-h-11 gap-1 p-1 px-3 hover:text-primary items-center rounded-full
             cursor-pointer ${
 				selectedOption == option.title && "bg-accent text-primary"
 			}`}
 					>
 						<option.icon className="h-4 w-4" />
-						<h2 className="text-sm">{option.title}</h2>
-					</div>
+						<span className="text-sm">{option.title}</span>
+					</button>
 				))}
 			</div>
+			{error && <p role="alert">{error}</p>}
+			{!latestNews && !error && <p role="status">Loading news…</p>}
+			{latestNews?.length === 0 && <p>No news found.</p>}
 			<div className="space-y-6">
 				{latestNews
 					?.map((news, index) => {
