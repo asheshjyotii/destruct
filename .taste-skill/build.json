@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:3000/",
+ "root": null,
+ "kind": "software",
+ "category": "AI search",
+ "primary": "Search the web",
+ "rounds": 3,
+ "start": "2026-12-11T16:34:42.959Z",
+ "by": "gate.mjs --start"
+}

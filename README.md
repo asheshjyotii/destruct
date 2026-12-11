@@ -2,7 +2,6 @@
 
 Destruct combines Tavily web search with Gemini answers and source links. Signed-in users can explore news in Discover, ask follow-up questions in a thread, and revisit those threads in their Library.
 
-Based on [Hrishubh Bhandari’s upstream project](https://github.com/Hrishubh/perplexity-ai-clone/tree/ca0dad53a6d495e811c4a5569640c9b26c97bb18). The upstream README declares an MIT license.
 
 ## Screenshots
 
